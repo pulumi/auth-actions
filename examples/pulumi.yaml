@@ -17,6 +17,9 @@ jobs:
           node-version: lts/*
           cache: npm
 
+      # The organization token gets the role selected in the authorization
+      # policy of the OIDC issuer in Pulumi Cloud. Select a role there that
+      # allows this workflow to update the stack, and nothing more.
       - name: Performing authentication 🔑
         uses: pulumi/auth-actions@v2
         with:

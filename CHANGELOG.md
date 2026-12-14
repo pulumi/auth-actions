@@ -2,7 +2,8 @@
 
 ## HEAD (Unreleased)
 
-**(none)**
+- docs: Explain how to select the role of an organization access token in the
+  OIDC issuer's authorization policy
 
 ---
 

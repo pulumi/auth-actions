@@ -22,7 +22,8 @@ inputs:
       to the token type:
         - For personal access tokens: `user:USER_NAME`
         - For team access tokens: `team:TEAM_NAME`
-        - For organization access tokens, no scope is required
+        - For organization access tokens, no scope is required. The token
+          gets the role selected in the OIDC issuer's authorization policy.
     required: false
   token-expiration:
     description: |

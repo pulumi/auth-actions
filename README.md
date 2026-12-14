@@ -41,6 +41,32 @@ jobs:
 This will check out the existing directory, then fetch a Pulumi access token
 for the `contoso` organization and run `pulumi preview`.
 
+## Choosing what the token can do
+
+Pulumi Cloud issues the token according to the authorization policy of the OIDC
+issuer you registered for GitHub. The workflow only says which type of token it
+wants; the policy decides what that token is allowed to do.
+
+For an organization access token, select a **Role** in the policy that matches
+the workflow:
+
+1. In Pulumi Cloud, go to **Settings → Access Management → OIDC Issuers** and
+   select the issuer for GitHub.
+1. Add a policy with **Decision** set to **Allow** and **Token type** set to
+   **Organization**.
+1. Select the **Role** the token should have. Pick the role with the least
+   access the workflow needs. For example, a workflow that only runs
+   `pulumi preview` needs less than one that runs `pulumi up`.
+1. Add rules for the `aud` and `sub` claims so that only your repositories
+   match, then save.
+
+Every token issued through that policy carries the selected role, so use a
+separate policy for workflows that need different access.
+
+See [Configuring OpenID Connect for GitHub](https://www.pulumi.com/docs/administration/guides/oidc-issuers/github/)
+for the full setup and [Roles](https://www.pulumi.com/docs/administration/concepts/rbac/roles/)
+for what each role allows.
+
 ## Configuration
 
 The action can be configured with the following arguments:
@@ -56,6 +82,8 @@ The action can be configured with the following arguments:
     according to the token type:
     - For personal access tokens: `user:USER_NAME`
     - For team access tokens: `team:TEAM_NAME`
+    - For organization access tokens: no scope is required. The token gets
+      the role selected in the [authorization policy](#choosing-what-the-token-can-do).
 
 - `token-expiration` (optional) - The token expiration in seconds requested. It 
     is up to the Pulumi authorization server to grant or reduce it.
